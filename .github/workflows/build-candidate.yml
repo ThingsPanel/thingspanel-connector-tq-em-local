@@ -5,7 +5,7 @@ permissions:
   contents: read
   packages: write
 concurrency:
-  group: tq-em-local-candidate-2f68195
+  group: tq-em-local-candidate-89f49e0
   cancel-in-progress: false
 jobs:
   candidate:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          # Exact source proven by P062 v1.4.10 CI 52160248767. Workflows only
-          # differ on the latest main; build the accepted source itself.
-          ref: 2f681952a5581c4ce7fa81cafd77e08e3478c347
+          # License-ready source with unchanged functional code; previous functional source was proven by P062 v1.4.10 CI 52160248767. Workflows only
+          # differ on the latest main; build the exact first-party license-ready source itself; new exact-source CI runs independently.
+          ref: 89f49e0d727f6a9dc2035003e0ef7193f32d1234
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
@@ -36,7 +36,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-connector-tq-em-local:candidate-2f68195
+          tags: ghcr.io/thingspanel/thingspanel-connector-tq-em-local:candidate-89f49e0
           provenance: false
           sbom: false
       - name: Verify actual registry manifest and capture digest
