@@ -8,6 +8,7 @@ RUN go build -trimpath -ldflags="-s -w" -o /out/app .
 FROM alpine:3.20
 RUN apk add --no-cache ca-certificates && adduser -D -H -u 10001 app
 COPY --from=build /out/app /app
+COPY LICENSE LICENSE_SCOPE.md NOTICE /usr/share/licenses/tq-em-local/
 COPY licenses /usr/share/licenses/tq-em-local
 COPY --from=build /usr/local/go/LICENSE /usr/share/licenses/tq-em-local/go-toolchain-LICENSE.txt
 COPY --from=build /usr/local/go/PATENTS /usr/share/licenses/tq-em-local/go-toolchain-PATENTS.txt

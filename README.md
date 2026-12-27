@@ -56,3 +56,6 @@ curl http://127.0.0.1:9001/health
 平台安装需运营方确认镜像真实摘要、适用架构、正式签名目录。示例清单使用文档地址与占位 ID，非正式镜像。平台需注入 CONNECTOR_SERVICE_IDENTIFIER、CONNECTOR_INSTANCE_ID、THINGSPANEL_BACKEND_URL、TP_PLUGIN_RUNTIME_TOKEN（或官方只读文件）、TP_MQTT_BROKER。独立 Linux CI 验收须官方 Agent enabled 后实测两种模式租户发现/绑定、精确实时/历史/在线/解绑。不宣称真机、正式发布或控制支持。
 
 查重及厂家来源见 docs/sources-and-dedup.md，测试证据见 docs/acceptance.md，许可证见 licenses/README.md。
+
+### 许可证及验收记录
+第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160248767](https://github.com/ThingsPanel/thingspanel-connector-tq-em-local/actions/runs/52160248767)，源提交 `2f681952a5581c4ce7fa81cafd77e08e3478c347`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
