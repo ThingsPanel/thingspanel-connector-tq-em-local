@@ -1,0 +1,121 @@
+{
+  "service_identifier": "tq-em-local",
+  "model": "EM2xx/EM3xx or EM420 internal smart meter",
+  "telemetry": [
+    {
+      "data_identifier": "power_import_w",
+      "data_name": "进口功率",
+      "unit": "W",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "power_export_w",
+      "data_name": "出口功率",
+      "unit": "W",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "power_net_w",
+      "data_name": "净有功功率",
+      "unit": "W",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "energy_import_kwh",
+      "data_name": "进口累计电量",
+      "unit": "kWh",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "energy_export_kwh",
+      "data_name": "出口累计电量",
+      "unit": "kWh",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "current_l1_a",
+      "data_name": "L1电流",
+      "unit": "A",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "current_l2_a",
+      "data_name": "L2电流",
+      "unit": "A",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "current_l3_a",
+      "data_name": "L3电流",
+      "unit": "A",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "voltage_l1_v",
+      "data_name": "L1电压",
+      "unit": "V",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "voltage_l2_v",
+      "data_name": "L2电压",
+      "unit": "V",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "voltage_l3_v",
+      "data_name": "L3电压",
+      "unit": "V",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "frequency_hz",
+      "data_name": "频率",
+      "unit": "Hz",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "power_factor",
+      "data_name": "功率因数",
+      "unit": "",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    },
+    {
+      "data_identifier": "observed_at",
+      "data_name": "观测时间",
+      "unit": "",
+      "data_type": "String",
+      "read_write_flag": "R",
+      "description": "Read-only TQ EM measurement"
+    }
+  ],
+  "attributes": [],
+  "events": [],
+  "commands": []
+}
