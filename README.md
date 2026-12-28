@@ -1,10 +1,10 @@
-# ThingsPanel TQ Energy Manager 本地只读接入插件（P062）
+# ThingsPanel TQ Energy Manager 本地电表监测
 
-TP-819-v2 免费、本地专用采集。一个独立仓支持两个厂家接口模式：EM2xx/EM3xx 的 HTTP/JSON cookie 会话和 EM420 的 HTTP/JSON Bearer 访问令牌。通用 P001 HTTP GET 不支持前者登录会话及净功率差分；不替换现有 Modbus/MQTT 方案。无设备设置、继电器、控制或写入功能；旧型号 `POST /start.php` 仅用于厂家文档要求的身份认证，不是控制。
+免费本地监测插件，支持两种厂家接口：EM2xx/EM3xx 的本地登录会话和 EM420 的 HTTP/JSON Bearer 访问令牌。无设备设置、继电器、控制或写入功能；旧型号 `POST /start.php` 仅用于厂家文档要求的身份认证，不是控制。
 
 ## 配置与接入
 
-基于官方 Connector Kit service-go commit 432df3714ec7e8718b458be5a1629ce65c58633a，SDK v1.1.0。
+从 ThingsPanel 1.4.10 官方签名目录安装 1.0.1（AMD64/ARM64 镜像按实际架构选择），以非 root 用户运行（UID:GID 65534:65534）。`TQ_EM_ALLOWED_CIDRS` 必填、无默认值，拒绝 /0。 正式目录绑定配置每 10 秒对账。
 
 租户安装服务插件后填写：
 
@@ -37,9 +37,9 @@ TP-819-v2 免费、本地专用采集。一个独立仓支持两个厂家接口�
 | power_factor | 无量纲 (-1..1) |
 | observed_at | RFC3339 UTC，EM420 厂家时间，旧模型本地接收时间 |
 
-旧版 W/Wh/A/V；EM420 mW/mWh/mA/mV，分别换算 W/kWh/A/V，PF 和频率原始单位无倍率。EM420 厂家时间超过5分钟过去或1分钟未来不认为实时；校准设备时间再试。导入/导出功率和进口累计电量必选，其他字段仅有有效数据才上报，0为正常数值，不凭空填0。厂家 API 仅提供当前值，平台历史由持续采集写入，不能追溯设备旧历史。字段初始化资料见 examples/thing-model.json，真实平台导入未验收。
+旧版 W/Wh/A/V；EM420 mW/mWh/mA/mV，分别换算 W/kWh/A/V，PF 和频率原始单位无倍率。EM420 厂家时间超过5分钟过去或1分钟未来不认为实时；校准设备时间再试。导入/导出功率和进口累计电量必选，其他字段仅有有效数据才上报，0为正常数值，不凭空填0。厂家 API 仅提供当前值，平台历史由持续采集写入，不能追溯设备旧历史。字段初始化资料见 [examples/thing-model.json](examples/thing-model.json)，为字段参考，按实际设备配置，不作为可直接导入的独立模板。
 
-## 构建与验收
+## 构建与参考
 
 ```bash
 go mod verify
@@ -53,9 +53,9 @@ CONNECTOR_SERVICE_IDENTIFIER=tq-em-local CONNECTOR_INSTANCE_ID=local-demo \
 curl http://127.0.0.1:9001/health
 ```
 
-平台安装需运营方确认镜像真实摘要、适用架构、正式签名目录。示例清单使用文档地址与占位 ID，非正式镜像。平台需注入 CONNECTOR_SERVICE_IDENTIFIER、CONNECTOR_INSTANCE_ID、THINGSPANEL_BACKEND_URL、TP_PLUGIN_RUNTIME_TOKEN（或官方只读文件）、TP_MQTT_BROKER。独立 Linux CI 验收须官方 Agent enabled 后实测两种模式租户发现/绑定、精确实时/历史/在线/解绑。不宣称真机、正式发布或控制支持。
+平台安装需运营方确认镜像真实摘要、适用架构、正式签名目录。示例清单使用文档地址与占位 ID，非正式镜像。平台需注入 CONNECTOR_SERVICE_IDENTIFIER、CONNECTOR_INSTANCE_ID、THINGSPANEL_BACKEND_URL、TP_PLUGIN_RUNTIME_TOKEN（或官方只读文件）、TP_MQTT_BROKER。正式安装使用官方签名目录；现场按型号和固件核对两种模式及字段，本插件不支持控制。
 
 查重及厂家来源见 docs/sources-and-dedup.md，测试证据见 docs/acceptance.md，许可证见 licenses/README.md。
 
 ### 许可证及验收记录
-第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160248767](https://github.com/ThingsPanel/thingspanel-connector-tq-em-local/actions/runs/52160248767)，源提交 `2f681952a5581c4ce7fa81cafd77e08e3478c347`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
+第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。详细开发验证记录见 [验收记录](docs/acceptance.md)。
