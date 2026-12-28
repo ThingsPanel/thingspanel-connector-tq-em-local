@@ -1,6 +1,6 @@
 {
   "id": "tq-em-local",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "service",
   "description": "TQ EM local read-only HTTP telemetry",
   "image_id": "__IMAGE_ID__",
@@ -12,7 +12,6 @@
     "CONNECTOR_INSTANCE_ID=tq-em-local-1",
     "THINGSPANEL_BACKEND_URL=http://backend:9999",
     "TP_MQTT_BROKER=tcp://mosquitto:1883",
-    "TQ_EM_ALLOWED_CIDRS=172.31.219.240/32",
     "SERVICE_SYNC_INTERVAL=5s"
   ],
   "health": {
@@ -36,5 +35,13 @@
   },
   "identity": {
     "token_env": "TP_PLUGIN_RUNTIME_TOKEN"
+  },
+  "env_user": {
+    "TQ_EM_ALLOWED_CIDRS": {
+      "required": true,
+      "secret": false,
+      "description": "Operator-approved exact device/API destination CIDRs, comma separated; /0 forbidden. No management or cloud metadata networks. Required explicit value.",
+      "pattern": "[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8])(?: *, *[0-9A-Fa-f:.]+/(?:[1-9]|[1-9][0-9]|1[01][0-9]|12[0-8]))*"
+    }
   }
 }

@@ -59,3 +59,6 @@ curl http://127.0.0.1:9001/health
 
 ### 许可证及验收记录
 第一方 Apache-2.0 授权见 [LICENSE_SCOPE.md](LICENSE_SCOPE.md)。此前官方 v1.4.10 Linux 合成设备平台验收：[52160248767](https://github.com/ThingsPanel/thingspanel-connector-tq-em-local/actions/runs/52160248767)，源提交 `2f681952a5581c4ce7fa81cafd77e08e3478c347`；本次授权后镜像和平台需独立复核。物理设备和资源中心批准未完成。
+
+## 1.0.1 stock compatibility test-only candidate
+Approved 1.0.0 source 89f49e0d727f6a9dc2035003e0ef7193f32d1234; no functional Go source changes. Image runs UID:GID 65534:65534 for stock v1.4.10 archive metadata. Required operator-approved TQ_EM_ALLOWED_CIDRS has no fixed/default value; exact target network only, /0 rejected. Test branch only, no published marketplace listing, old image tag or production signing changed.
